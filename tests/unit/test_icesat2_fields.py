@@ -274,3 +274,15 @@ def test_cmr_failure_falls_back_to_unrestricted_request(monkeypatch, caplog):
     icesat2.query(aoi=aoi, startdate=datetime.date(2019, 1, 1), enddate=datetime.date(2019, 1, 15),
                   download_directory=None)
     assert "resources" not in seen and "CMR granule search failed" in caplog.text
+
+
+def test_sliderule_login_failure_is_a_download_error(monkeypatch):
+    """A failed SlideRule login must say how to fix it, not fail later with a bare 500."""
+    from HydroEO.satellites import icesat2
+    from HydroEO.waterbody import HydroEODownloadError
+
+    monkeypatch.undo()  # drop the autouse no-op login
+    icesat2._init_sliderule.cache_clear()
+    monkeypatch.setattr(icesat2.sliderule, "init", lambda *a, **k: False)
+    with pytest.raises(HydroEODownloadError, match="SLIDERULE_GITHUB_TOKEN"):
+        icesat2._init_sliderule()

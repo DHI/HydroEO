@@ -7,7 +7,7 @@ Multi-satellite water surface elevation timeseries for reservoirs and lakes defi
 | Product | Satellite | Credentials required |
 | --- | --- | --- |
 | `SWOT_L2_HR_LakeSP_D` | SWOT | Earthdata account + HydroWeb API key |
-| `ATL13` | ICESat-2 | None (SlideRule public API) |
+| `ATL13` | ICESat-2 | GitHub token, `SLIDERULE_GITHUB_TOKEN` (SlideRule) |
 | — | Sentinel-3A/B | CREODIAS account |
 | — | Sentinel-6 | CREODIAS account (default, Low Rate product); or Earthdata account for the High Rate product — see `source` under [`sentinel3` / `sentinel6`](#sentinel3--sentinel6) |
 
