@@ -81,7 +81,7 @@ Download data using a bounding box and date range without a config file. See the
 
 - **SWOT raster** — see [configs/swot_raster.md](configs/swot_raster.md)
 - **SWOT pixel cloud** — see [configs/swot_pixc.md](configs/swot_pixc.md)
-- **ICESat-2** — `hydroeo fetch icesat2 --bbox "..." --start 2024-01-01 --end 2024-12-31` (no credentials)
+- **ICESat-2** — `hydroeo fetch icesat2 --bbox "..." --start 2024-01-01 --end 2024-12-31` (needs `SLIDERULE_GITHUB_TOKEN`, see Credentials)
 - **Sentinel-3/6** — `hydroeo fetch sentinel --product S3 --bbox "..." --creodias-username <u> --creodias-password <p>`
 - **COP-DEM** — `hydroeo fetch cop-dem --bbox "..." --cdse-username <u> --cdse-password <p>`
   - Default: downloads the 30 m elevation raster (`DEM30`).
@@ -114,7 +114,7 @@ Use `--verbose` / `-v` for debug logging on any command.
 | --- | --- | --- |
 | Reservoirs — SWOT | Earthdata + HydroWeb API key | `EARTHDATA_USERNAME`, `EARTHDATA_PASSWORD`, `EODAG__HYDROWEB_NEXT__AUTH__CREDENTIALS__APIKEY` |
 | Reservoirs — Sentinel-3/6 | CREODIAS | `CREODIAS_USERNAME`, `CREODIAS_PASSWORD` |
-| Reservoirs — ICESat-2 | None | — |
+| Reservoirs / Rivers — ICESat-2 | GitHub personal access token, no scopes (SlideRule login) | `SLIDERULE_GITHUB_TOKEN` |
 | Rivers (Hydrocron) | None | — |
 | SWOT Raster / Pixel Cloud | Earthdata | `EARTHDATA_USERNAME`, `EARTHDATA_PASSWORD` |
 | COP-DEM | CDSE (free) | `CDSE_USERNAME`, `CDSE_PASSWORD` |

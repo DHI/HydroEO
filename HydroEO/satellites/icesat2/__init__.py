@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import functools
 
 import geopandas as gpd
 import sliderule
@@ -10,11 +11,25 @@ import sliderule
 from HydroEO.satellites.icesat2 import download as _download
 from HydroEO.satellites.icesat2 import preprocess as _preprocess
 
-# Initialise SlideRule client once at module load time.
-# sliderule.init() only sets the server URL — it does not open a network
-# connection — so it is safe to call at import time.
-sliderule.init("slideruleearth.io")
-sliderule.set_verbose(False)
+
+
+@functools.cache
+def _init_sliderule() -> None:
+    """Log in to SlideRule's public cluster once, on first use.
+
+    SlideRule requires a GitHub login (since Nov 2026): set ``SLIDERULE_GITHUB_TOKEN`` to a
+    personal access token with no scopes. Without it the client starts an interactive browser
+    login, which cannot work in a container, so this is not done at import time.
+    """
+    from HydroEO.waterbody import HydroEODownloadError
+
+    if not sliderule.init("slideruleearth.io"):
+        raise HydroEODownloadError(
+            "Could not log in to SlideRule. Set SLIDERULE_GITHUB_TOKEN to a GitHub personal "
+            "access token (no scopes needed), or check that SlideRule is reachable."
+        )
+    sliderule.set_verbose(False)
+
 
 SR_DEFAULT_COLUMN_MAP = _download.SR_DEFAULT_COLUMN_MAP
 SR_ANCILLARY_COLUMN_MAP = _download.SR_ANCILLARY_COLUMN_MAP
@@ -31,6 +46,7 @@ def query(
     atl13_options: dict | None = None,
     atl13_fields: list[str] | None = None,
 ) -> gpd.GeoDataFrame:
+    _init_sliderule()
     return _download.query(
         aoi=aoi,
         startdate=startdate,
